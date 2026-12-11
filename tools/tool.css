@@ -151,3 +151,37 @@ button.armed { background: #a43f65; border-color: #a43f65; color: #fff; }
 .field { display: block; margin: 10px 0 0; font-size: .82rem; }
 .field span { display: block; color: #80506c; margin-bottom: 4px; }
 .field input { max-width: 320px; }
+
+/* Tool page owns its light canvas, even if shared theme is stale. */
+:root { color-scheme: light; }
+html, body {
+  background-color: #FAEBFA !important;
+  color: #000000 !important;
+  color-scheme: light !important;
+}
+body:has(.tool-wrap) {
+  background: #FAEBFA !important;
+  --bg: #FAEBFA;
+  --white: #000000;
+  --text: #000000;
+}
+.tool-wrap {
+  color: #000000;
+  color-scheme: light;
+  --bg: #FAEBFA;
+  --white: #000000;
+  --text: #000000;
+  --pink: #80506c;
+  --pink-light: #75425f;
+  --pink-dim: #76586b;
+}
+.tool-wrap .glow-title, .tool-head h1 {
+  color: #000000 !important;
+  text-shadow: none;
+}
+.tool-wrap .panel { background: #FFFAFD; color: #000000; }
+.tool-wrap .chapter-card { background: #FDF4FC; }
+.tool-wrap input[type="text"], .tool-wrap input[type="password"], .tool-wrap textarea {
+  background: #FFFAFD; color: #000000;
+  -webkit-text-fill-color: #000000;
+}

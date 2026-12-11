@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Book tool</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+</head>
+<body class="tool-page">
+  <div class="starfield"></div>
+
+  <main class="tool-wrap">
+    <header class="tool-head">
+      <h1 class="glow-title">BOOK TOOL</h1>
+      <p class="tool-sub">copy the book · paste · check · publish</p>
+    </header>
+
+    <section class="panel" id="keyPanel">
+      <h2>1 · GitHub key</h2>
+      <p class="msg bad" id="repoMissing" hidden>Open this tool from the website’s own address (https://<i>name</i>.github.io/tools/), not from a file on this computer.</p>
+      <div id="keySaved" hidden>
+        <p>Connected as <strong id="keyUser"></strong>. The key is stored only in this browser on this device.</p>
+        <button type="button" id="keyForget" class="quiet">Remove key</button>
+      </div>
+      <div id="keyForm">
+        <p>The first time, add a key. This browser on this device will remember it.</p>
+        <details class="howto">
+          <summary>How to get a key (about two minutes)</summary>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s new token page</a> (sign in if asked).</li>
+            <li><b>Token name</b>: anything, e.g. “chapter tool”. <b>Expiration</b>: the longest option.</li>
+            <li><b>Repository access</b>: choose <b>Only select repositories</b>, then pick <code id="repoName">the website’s repository</code>.</li>
+            <li>Under <b>Permissions</b>, click <b>Add permissions</b> (or open <b>Repository permissions</b>), find <b>Contents</b> and set it to <b>Read and write</b>.</li>
+            <li>Click <b>Generate token</b> at the bottom, copy the text that starts with <code>github_pat_</code>, paste it below and click Save.</li>
+          </ol>
+        </details>
+        <div class="row">
+          <input type="password" id="keyInput" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+          <button type="button" id="keySave">Save</button>
+        </div>
+        <p class="msg" id="keyMsg"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="bookPanel">
+      <h2>2 · Book</h2>
+      <label class="field"><span>Title</span><input type="text" id="bookTitle" autocomplete="off" spellcheck="false"></label>
+      <label class="check"><input type="checkbox" id="adultNote"> <span>Show “for adult readers (18+) only” above the password box</span></label>
+      <p class="note" id="bookHint">Shown on the password page and at the top of the book.</p>
+      <div class="row" id="bookSaveRow" hidden><button type="button" id="bookSave" class="quiet">Save title</button></div>
+      <p class="msg" id="bookMsg"></p>
+    </section>
+
+    <section class="panel" id="passPanel">
+      <h2>3 · Reader password</h2>
+      <p id="passStatus" class="note">Add the GitHub key first.</p>
+
+      <div id="passUnlock" hidden>
+        <p>Enter the readers’ password to open the published version.</p>
+        <div class="row">
+          <input type="password" id="unlockInput" placeholder="password" autocomplete="current-password">
+          <button type="button" id="unlockBtn">Unlock</button>
+        </div>
+      </div>
+
+      <div id="passNew" hidden>
+        <p id="passNewHint">Choose the password your readers will type. Anyone with it can read the book. Use at least 8 characters; a short phrase is easy to share and hard to guess.</p>
+        <label class="field"><span>New password</span><input type="password" id="newPass" autocomplete="new-password"></label>
+        <label class="field"><span>Type it again</span><input type="password" id="newPass2" autocomplete="new-password"></label>
+      </div>
+
+      <div class="row" id="passActions" hidden>
+        <button type="button" id="changePassBtn" class="quiet">Change password</button>
+        <button type="button" id="keepPassBtn" class="quiet" hidden>Keep the current password</button>
+      </div>
+      <p class="msg" id="passMsg"></p>
+    </section>
+
+    <section class="panel">
+      <h2>4 · Paste chapters</h2>
+      <textarea id="pasteBox" spellcheck="false" placeholder="Select the whole book (or just the chapters you changed), including each chapter’s heading line such as “1 Name” or “第1章 Name”, then copy and paste here."></textarea>
+      <label class="check"><input type="checkbox" id="fixTypo" checked> <span>Fix apostrophes: straight ' becomes curly ’, and a space between a closing ” and the Chinese text right after it is removed (commas are never touched)</span></label>
+      <div class="row">
+        <button type="button" id="compareBtn" class="primary">Split &amp; compare</button>
+        <button type="button" id="clearBtn" class="quiet">Clear</button>
+      </div>
+      <p class="msg" id="compareMsg"></p>
+    </section>
+
+    <section class="panel" id="previewPanel" hidden>
+      <h2>5 · Check, then publish</h2>
+      <p id="summary"></p>
+      <ul id="warnings" class="warnings"></ul>
+      <div id="chapters"></div>
+      <label class="check" id="removeRow" hidden><input type="checkbox" id="removeMissing"> <span id="removeText"></span></label>
+      <div class="row">
+        <button type="button" id="publishBtn" class="primary">Publish</button>
+      </div>
+      <p class="msg" id="publishMsg"></p>
+    </section>
+
+    <section class="panel" id="donePanel" hidden>
+      <h2>Published</h2>
+      <p>The site usually updates in a minute or two. If the page still shows the old text, wait a little and refresh.</p>
+      <ul class="done-links"><li><a id="doneOpen" href="../" target="_blank" rel="noopener">Open the book</a></li></ul>
+      <p class="note" id="donePassNote" hidden>The password changed: readers will be asked for the new one next time.</p>
+      <p class="note">This change: <a id="doneCommit" href="#" target="_blank" rel="noopener">view it on GitHub</a>.</p>
+      <div class="row"><button type="button" id="undoBtn" class="quiet">Undo this publish</button></div>
+      <p class="msg" id="undoMsg"></p>
+    </section>
+
+    <p style="text-align:center"><a class="page-home" href="../">open the book</a></p>
+  </main>
+
+  <script src="paste-core.js"></script>
+  <script src="../crypto.js"></script>
+  <script src="app.js"></script>
+  <script src="../stars.js"></script>
+</body>
+</html>
